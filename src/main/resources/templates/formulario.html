@@ -16,20 +16,46 @@
           th:object="${paciente}" method="post">
 
         <label>Documento:</label>
-        <input type="text" th:field="*{documento}" required>
-
+        <input type="text" th:field="*{documento}"
+       inputmode="numeric"
+       pattern="[0-9]+"
+       title="El documento debe contener solamente numeros"
+       required>
+<p th:if="${#fields.hasErrors('documento')}"
+   th:errors="*{documento}"
+   style="color: red;"></p>
         <label>Nombres:</label>
-        <input type="text" th:field="*{nombres}" required>
-
+        <input type="text" th:field="*{nombres}"
+       pattern="[\p{L}\p{M} '\-]+"
+       title="Ingrese nombres sin numeros ni simbolos no permitidos"
+       required>
+<p th:if="${#fields.hasErrors('nombres')}"
+   th:errors="*{nombres}"
+   style="color: red;"></p>
         <label>Apellidos:</label>
-        <input type="text" th:field="*{apellidos}" required>
-
+        <input type="text" th:field="*{apellidos}"
+       pattern="[\p{L}\p{M} '\-]+"
+       title="Ingrese apellidos sin numeros ni simbolos no permitidos"
+       required>
+<p th:if="${#fields.hasErrors('apellidos')}"
+   th:errors="*{apellidos}"
+   style="color: red;"></p>
         <label>Teléfono:</label>
-        <input type="tel" th:field="*{telefono}" required>
-
+        <input type="text" th:field="*{telefono}"
+       inputmode="numeric"
+       pattern="[0-9]{10}"
+       minlength="10"
+       maxlength="10"
+       title="El telefono debe contener exactamente 10 digitos"
+       required>
+<p th:if="${#fields.hasErrors('telefono')}"
+   th:errors="*{telefono}"
+   style="color: red;"></p>
         <label>Correo electrónico:</label>
         <input type="email" th:field="*{correo}" required>
-
+<p th:if="${#fields.hasErrors('correo')}"
+   th:errors="*{correo}"
+   style="color: red;"></p>
         <!-- Botones para guardar o cancelar el registro -->
         <button type="submit">Guardar paciente</button>
 

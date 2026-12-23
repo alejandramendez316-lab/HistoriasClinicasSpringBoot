@@ -2,8 +2,12 @@ package com.historiasclinicas.controller;
 
 import com.historiasclinicas.model.Paciente;
 import com.historiasclinicas.service.PacienteService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 // Controlador encargado de gestionar las solicitudes web.
@@ -34,11 +38,18 @@ public class PacienteController {
     }
 
     // Guarda los datos ingresados en el formulario.
-    @PostMapping("/guardar")
-    public String guardarPaciente(@ModelAttribute Paciente paciente) {
-        pacienteService.guardarPaciente(paciente);
-        return "redirect:/pacientes";
+   @PostMapping("/guardar")
+public String guardarPaciente(
+        @Valid @ModelAttribute("paciente") Paciente paciente,
+        BindingResult resultado) {
+
+    if (resultado.hasErrors()) {
+        return "formulario";
     }
+
+    pacienteService.guardarPaciente(paciente);
+    return "redirect:/pacientes";
+}
 
     // Elimina un paciente mediante su identificador.
     @PostMapping("/eliminar/{id}")
