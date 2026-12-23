@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de pacientes</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <!-- Encabezado del formulario -->
+    <h1>Sistema de Historias Clínicas</h1>
+    <h2>Registro de pacientes</h2>
+
+    <!-- Formulario para almacenar los datos del paciente -->
+    <form th:action="@{/pacientes/guardar}"
+          th:object="${paciente}" method="post">
+
+        <label>Documento:</label>
+        <input type="text" th:field="*{documento}" required>
+
+        <label>Nombres:</label>
+        <input type="text" th:field="*{nombres}" required>
+
+        <label>Apellidos:</label>
+        <input type="text" th:field="*{apellidos}" required>
+
+        <label>Teléfono:</label>
+        <input type="tel" th:field="*{telefono}" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" th:field="*{correo}" required>
+
+        <!-- Botones para guardar o cancelar el registro -->
+        <button type="submit">Guardar paciente</button>
+
+        <a th:href="@{/pacientes}" class="boton">
+            Cancelar
+        </a>
+
+    </form>
+
+</body>
+</html>
